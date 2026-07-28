@@ -1,0 +1,27 @@
+==================================================
+       ROCKETCOM GPS ACCURACY METRICS REPORT      
+==================================================
+Session Mode   : Live Serial Monitor
+Source         : COM5
+Report Time    : 2026-07-21 19:42:22
+
+• Start Time          : 19:41:30.693
+• End Time            : 19:42:20.637
+• First Fix Time      : 19:41:30.693
+• Time to First Fix   : 0.00 seconds
+• Total Data Packets  : 51
+• Fix Ratio           : 100.0%
+
+--------------------------------------------------
+             STATIC DRIFT STATISTICS              
+--------------------------------------------------
+• Average Latitude    : 22.99778004 deg
+• Average Longitude   : 120.21660188 deg
+• Valid GPS Fix Points: 51
+• CEP 50% Error Radius : 0.813 meters
+• 95% Error Circle     : 1.633 meters
+• Max Drift Distance   : 1.673 meters
+• Horizontal Std (N-S) : 0.644 meters
+• Horizontal Std (E-W) : 0.812 meters
+• Vertical Std (Alt)   : 1.149 meters
+• Altitude Range       : 43.0m to 46.0m

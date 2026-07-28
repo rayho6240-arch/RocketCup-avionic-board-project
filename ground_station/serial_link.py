@@ -22,7 +22,7 @@ except ImportError:
     sys.exit(1)
 
 DEFAULT_BAUD   = 460800                      # printf 重定向 USART2 的固定鮑率
-PREFERRED_PORT = "/dev/cu.usbserial-0001"    # 實測過的 USB-TTL 橋接器（macOS）
+PREFERRED_PORT = "COM5"                       # Windows 實測過的 USB-TTL 橋接器
 
 # USB-to-UART 橋接器關鍵字（排除藍牙等虛擬埠）
 _USB_KEYWORDS = ("usbserial", "usbmodem", "ch34", "cp210", "ftdi", "uart",
@@ -41,17 +41,24 @@ def list_candidate_ports():
 
 
 def auto_port():
-    """自動偵測：優先實測過的橋接器，其次直接返回第一個非藍牙之可用串口（已關閉白名單）。"""
+    """優先使用指定序列埠，其次選擇第一個非藍牙序列埠。"""
     import os
+
+    candidates = list_candidate_ports()
+
+    if PREFERRED_PORT in candidates:
+        return PREFERRED_PORT
+
     if os.path.exists(PREFERRED_PORT):
         return PREFERRED_PORT
-    candidates = list_candidate_ports()
-    # 排除明顯的藍牙虛擬串口以防 macOS serial open() 發生超時阻塞
+
     for dev in candidates:
         if "bluetooth" not in dev.lower():
             return dev
+
     if candidates:
         return candidates[0]
+
     return None
 
 

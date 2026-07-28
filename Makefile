@@ -13,9 +13,10 @@
 # 可在專案根目錄建立 local.mk 設定本地路徑，例如 CUBEIDE_PLUGINS := /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins
 -include local.mk
 
-CUBEIDE_PLUGINS ?= /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins
-GCC_PATH        := $(shell ls -d $(CUBEIDE_PLUGINS)/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*/tools/bin 2>/dev/null | sort -V | tail -1)
-CUBEPROG        := $(shell ls $(CUBEIDE_PLUGINS)/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.*/tools/bin/STM32_Programmer_CLI 2>/dev/null | sort -V | tail -1)
+CUBEIDE_PLUGINS ?= /d/Applications/STM32cubeIDE/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins
+GCC_PATH        := $(CUBEIDE_PLUGINS)/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin
+CUBEPROG        := $(CUBEIDE_PLUGINS)/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.2.400.202601091506/tools/bin/STM32_Programmer_CLI.exe
+
 
 # ---- Project paths ----
 BUILD_DIR  := firmware/main_flight_code/Debug
@@ -33,6 +34,7 @@ FW_BUILD    := $(shell date '+%Y-%m-%d_%H:%M:%S')
 # PORT 留空 = 自動偵測 USB 序列埠；可用 `make monitor PORT=/dev/cu.xxx` 手動覆寫
 PORT      :=
 BAUD      := 460800
+PYTHON    ?= /d/Applications/msys2/ucrt64/bin/python3.exe
 
 # ============================================================
 
@@ -114,21 +116,10 @@ flash-ground-only:
 
 ## Open serial monitor (auto-detect USB serial port; quit with Ctrl+A then K)
 ## 自動偵測序列埠（FTDI/CP210x/CH340/CDC）；可用 `make monitor PORT=/dev/cu.xxx` 覆寫
+## Windows serial monitor
 monitor:
-	@PORT="$(PORT)"; \
-	if [ -z "$$PORT" ]; then \
-	  for p in /dev/cu.usbserial-* /dev/cu.SLAB_USBtoUART* /dev/cu.wchusbserial* /dev/cu.usbmodem*; do \
-	    [ -e "$$p" ] && { PORT="$$p"; break; }; \
-	  done; \
-	fi; \
-	if [ -z "$$PORT" ]; then \
-	  echo "[ERROR] 找不到序列埠。請插上 USB-TTL，或手動指定：make monitor PORT=/dev/cu.xxx"; \
-	  echo "        目前可用的 /dev/cu.* 裝置："; \
-	  ls /dev/cu.* 2>/dev/null | sed 's/^/          /' || echo "          （無）"; \
-	  exit 1; \
-	fi; \
-	echo "[monitor] $$PORT @ $(BAUD)（離開：先按 Ctrl+A 再按 K）"; \
-	exec screen "$$PORT" $(BAUD)
+	@echo "[monitor] $(PORT) @ $(BAUD) (quit: Ctrl+])"
+	$(PYTHON) -m serial.tools.miniterm "$(PORT)" "$(BAUD)"
 
 ## Compile + flash + monitor
 all: flash monitor

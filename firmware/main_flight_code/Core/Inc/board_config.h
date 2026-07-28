@@ -65,7 +65,7 @@
  *   0 = 飛行 profile（預設，真實彈道門檻 + EKF 路徑正常參與）
  *   1 = 電梯測試 profile（門檻縮放 + 強制 baro 降級鏈） */
 #ifndef FLIGHT_PROFILE_ELEVATOR
-#define FLIGHT_PROFILE_ELEVATOR 1
+#define FLIGHT_PROFILE_ELEVATOR 0
 #endif
 
 /* FEATURE_FORCE_BARO_ONLY 由 FLIGHT_PROFILE_ELEVATOR 推導：電梯 profile 全程強制
