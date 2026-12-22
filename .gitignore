@@ -2,6 +2,9 @@
 # RocketCup Avionic Board Project - Git Ignore Rules
 # ====================================================================
 
+# --- Graphify 知識圖譜輸出 (本機產生，不進版控) ---
+graphify-out/
+
 # --- KiCad 核心忽略項目 (自動遞迴忽略所有目錄) ---
 *.bak
 *.bkp
